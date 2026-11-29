@@ -221,6 +221,7 @@
 
 .browser-entry-image {
   --img-color: var(--rarity);
+  overflow: hidden;
 }
 
 .browser-entry-image img {

@@ -21,11 +21,22 @@ function renderUsage(
     statsBySlot: Map<string, Slot>,
     labels: Record<string, string | undefined>,
     ignoredSubstats: { id: string; label: string }[],
+    characterPopovers: Record<string, string>,
 ) {
-    const characters = new Map<string, { name: string; href: string; rarity: string; pieces: Set<number> }>();
+    const characters = new Map<string, {
+        name: string;
+        href: string;
+        rarity: string;
+        popoverHtml: string;
+        pieces: Set<number>;
+    }>();
     for (const entry of usage) {
         const person = characters.get(entry.characterId) ?? {
-            name: entry.characterName, href: entry.href, rarity: entry.characterRarity, pieces: new Set<number>(),
+            name: entry.characterName,
+            href: entry.href,
+            rarity: entry.characterRarity,
+            popoverHtml: characterPopovers[entry.characterId] ?? '',
+            pieces: new Set<number>(),
         };
         person.pieces.add(entry.pieces);
         characters.set(entry.characterId, person);
@@ -36,10 +47,14 @@ function renderUsage(
         const item = element('li');
         const pieces = [...person.pieces].sort((a, b) => b - a)
             .map((count) => count === 4 ? labels.labelFour : labels.labelTwo);
-        const link = element('a', person.name + ' · ' + pieces.join(' / '),
-            'browser-usage-chip');
+        const link = element(
+            'a',
+            person.name + ' · ' + pieces.join(' / '),
+            `browser-usage-chip character-rarity-${person.rarity}`,
+        );
         link.href = person.href;
         link.dataset.rarity = person.rarity;
+        if (person.popoverHtml) link.dataset.usagePopoverHtml = person.popoverHtml;
         item.append(link);
         names.append(item);
     }
@@ -131,6 +146,7 @@ function initArtifactRoster(root: HTMLElement) {
 
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-artifact-view]')];
     const defaults = readPlans(parseJson(root.dataset.defaults ?? null));
+    const characterPopovers: Record<string, string> = JSON.parse(root.dataset.characterPopovers ?? '{}');
     const ignoredSubstats: { id: string; label: string }[] = JSON.parse(root.dataset.ignoredSubstats ?? '[]');
     const knownIds = new Set(Object.keys(defaults));
     const cards = [...document.querySelectorAll<HTMLElement>('[data-artifact-card]')].flatMap((card) => {
@@ -180,7 +196,7 @@ function initArtifactRoster(root: HTMLElement) {
                     statsBySlot.set(key, slot);
                 }
             }
-            renderUsage(panel, selected, statsBySlot, root.dataset, ignoredSubstats);
+            renderUsage(panel, selected, statsBySlot, root.dataset, ignoredSubstats, characterPopovers);
         }
 
         for (const button of buttons) {

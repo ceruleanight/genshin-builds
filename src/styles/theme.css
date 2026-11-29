@@ -1,0 +1,544 @@
+:root {
+  --sf-void: #060a16;
+  --sf-night: #0b1330;
+  --sf-panel: rgba(18, 27, 56, 0.62);
+  --sf-panel-solid: #111a38;
+  --sf-panel-2: rgba(255, 255, 255, 0.035);
+  --sf-line: rgba(232, 199, 121, 0.16);
+  --sf-line-soft: rgba(255, 255, 255, 0.07);
+  --sf-gold: #ecc977;
+  --sf-gold-dim: #b99a55;
+  --sf-text: #cdd5ec;
+  --sf-text-dim: #8d97b8;
+  --sf-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+
+  --bg: var(--sf-night);
+  --text: var(--sf-text);
+  --accent: var(--sf-gold);
+}
+
+html { scrollbar-color: #2a3560 var(--sf-void); }
+html::-webkit-scrollbar-track { background: var(--sf-void); }
+html::-webkit-scrollbar-thumb { background: #2a3560; background-clip: padding-box; }
+
+html body,
+html body[data-element] {
+  --bg: var(--sf-night);
+  --text: var(--sf-text);
+  --accent: var(--sf-gold);
+  background:
+    radial-gradient(1.2px 1.2px at 40px 60px, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 170px 120px, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(1.4px 1.4px at 260px 30px, rgba(236, 201, 119, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 110px 230px, rgba(255, 255, 255, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 300px 200px, rgba(255, 255, 255, 0.4), transparent 60%),
+    radial-gradient(900px 420px at 50% -100px, color-mix(in srgb, var(--element, #6f86ff) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--sf-void), var(--sf-night) 60%, #0d1738);
+  background-size: 340px 280px, 340px 280px, 340px 280px, 340px 280px, 340px 280px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  color: var(--sf-text);
+}
+
+/* ------------------------------ Typography ------------------------------- */
+
+html body h1 {
+  color: var(--sf-gold);
+  font-family: var(--sf-serif);
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 28px rgba(236, 201, 119, 0.28);
+}
+
+html body h1::before,
+html body h1::after {
+  display: inline-block;
+  margin: 0 0.55em;
+  color: var(--sf-gold-dim);
+  content: '✦';
+  font-size: 0.4em;
+  vertical-align: 0.55em;
+  text-shadow: none;
+}
+
+html body .character-name-title::before,
+html body .character-name-title::after,
+html body .not-found-content h1::before,
+html body .not-found-content h1::after { content: none; }
+
+/* -------------------------------- Header --------------------------------- */
+
+html body .site-header {
+  border-bottom: 1px solid var(--sf-line);
+  background: rgba(6, 10, 22, 0.8);
+  box-shadow: 0 1px 0 rgba(236, 201, 119, 0.06), 0 10px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+html body .logo-link {
+  color: var(--sf-gold);
+  font-family: var(--sf-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+html body .nav-link {
+  color: var(--sf-text-dim);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html body a.nav-link:hover,
+html body a.nav-link:focus-visible,
+html body .nav-dropdown > summary:hover,
+html body .nav-dropdown > summary:focus-visible { background: transparent; color: #fff; }
+
+html body .nav-link[aria-current='page'],
+html body .nav-dropdown.is-current > summary { color: var(--sf-gold); }
+
+html body .nav-link::after {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0;
+  border-radius: 1px;
+  background: var(--sf-gold);
+  box-shadow: 0 0 10px var(--sf-gold);
+  transform: rotate(45deg) scale(0);
+}
+
+html body .nav-link[aria-current='page']::after,
+html body .nav-dropdown.is-current > summary::after { transform: rotate(45deg) scale(1); }
+
+html body .dropdown-menu {
+  border: 1px solid var(--sf-line);
+  border-radius: 14px;
+  background: rgba(10, 16, 36, 0.96);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+html body .language-select,
+html body .nav-toggle {
+  border-color: var(--sf-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html body .search-shortcut-banner.search-shortcut-banner {
+  background: linear-gradient(90deg, transparent, rgba(236, 201, 119, 0.16), transparent), #0e1630;
+  border-bottom: 1px solid var(--sf-line);
+  color: var(--sf-gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+
+/* ------------------------------- Surfaces -------------------------------- */
+
+html body .block,
+html body .roster-list-panel,
+html body .build-content,
+html body .character-header,
+html body .filter-bar,
+html body .artifact-set-filter,
+html body .browser-entry,
+html body .artifact-set-entry {
+  border: 1px solid var(--sf-line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)), var(--sf-panel);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+html body .build-block,
+html body .build-note-hint {
+  border: 1px solid var(--sf-line-soft);
+  border-radius: 12px;
+  background: rgba(8, 13, 30, 0.45);
+  box-shadow: none;
+}
+
+html body .build-block h2,
+html body .block h2 {
+  border-bottom: 1px solid var(--sf-line-soft);
+  color: var(--sf-gold);
+  font-family: var(--sf-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+html body .build-block h2::before {
+  margin-right: 8px;
+  color: var(--sf-gold-dim);
+  content: '✦';
+  font-size: 0.7rem;
+}
+
+html body .roster-list-header h2 {
+  color: var(--sf-gold);
+  font-family: var(--sf-serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+
+html body .recommendation-section h3,
+html body .notes-section h3,
+html body .block h3 { color: var(--sf-gold-dim); letter-spacing: 0.14em; }
+
+html body .build-content::before,
+html body .character-header::before,
+html body .browser-entry::before {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sf-gold), transparent);
+  opacity: 0.7;
+}
+
+html body .build-content::before { opacity: 0.9; }
+
+/* Home "last updated" strip */
+html body .home-last-update {
+  border-block: 1px solid var(--sf-line);
+  background: linear-gradient(90deg, transparent, rgba(236, 201, 119, 0.06), transparent);
+  padding: 14px 10px;
+  text-align: center;
+}
+html body .home-last-update-metadata { justify-content: center; color: var(--sf-text-dim); }
+html body .home-last-update h2 { color: var(--sf-gold); font-family: var(--sf-serif); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; }
+html body .home-disclaimer { color: var(--sf-text-dim); }
+
+/* ----------------------------- Filters / forms --------------------------- */
+
+html body .filter-field,
+html body .filter-field.filter-sort {
+  border: 1px solid var(--sf-line-soft);
+  border-radius: 12px;
+  background: rgba(6, 10, 24, 0.55);
+  box-shadow: none;
+}
+
+html body .filter-field:hover { border-color: var(--sf-line); background: rgba(8, 13, 32, 0.7); }
+
+html body .filter-field:focus-within {
+  border-color: var(--sf-gold);
+  background: rgba(8, 13, 32, 0.8);
+  box-shadow: 0 0 0 3px rgba(236, 201, 119, 0.14), 0 0 24px rgba(236, 201, 119, 0.1);
+}
+
+html body .filter-checkbox-count,
+html body .roster-list-header p,
+html body .browser-results-header p,
+html body .artifact-set-browser-header p {
+  border-color: var(--sf-line);
+  border-radius: 999px;
+  background: rgba(236, 201, 119, 0.06);
+  color: var(--sf-gold);
+}
+
+html body .badge {
+  border-color: var(--sf-line);
+  border-radius: 999px;
+  background: rgba(236, 201, 119, 0.08);
+  color: var(--sf-gold);
+}
+
+/* ------------------------------ Home roster ------------------------------ */
+
+html body .roster-list { gap: 12px; padding: 14px; }
+
+html body .roster-character {
+  border: 1px solid var(--sf-line-soft);
+  border-radius: 14px;
+  background: rgba(8, 13, 30, 0.7);
+  box-shadow: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html body .roster-character::before {
+  background: linear-gradient(to top, rgba(6, 10, 22, 0.85), transparent 42%);
+  opacity: 1;
+}
+
+html body .roster-character-bg,
+html body [data-element='cryo'] .roster-character-bg {
+  background:
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--element) 42%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    #0a1129;
+}
+
+html body .roster-character[data-wip='false']:hover,
+html body .roster-character[data-wip='false']:focus-visible {
+  border-color: var(--element);
+  background: rgba(8, 13, 30, 0.7);
+  box-shadow: 0 0 0 1px var(--element), 0 14px 34px color-mix(in srgb, var(--element) 34%, transparent);
+  transform: translateY(-3px);
+}
+
+html body .roster-character-name {
+  border-top: 0;
+  border-bottom: 2px solid var(--rarity);
+  background: transparent;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+html body .roster-character-updated {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(6, 10, 22, 0.78);
+  color: var(--sf-gold);
+}
+
+/* ---------------------------- Character page ----------------------------- */
+/* Sidebar -> horizontal hero banner. Same DOM, re-flowed with grid areas.    */
+
+html body .character-page-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+html body .character-header {
+  position: relative;
+  top: auto;
+  max-height: none;
+  overflow: visible;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'icon name  calc'
+    'icon build calc'
+    'tips tips  tips';
+  align-items: center;
+  column-gap: 26px;
+  row-gap: 12px;
+  padding: 22px 26px;
+  background:
+    radial-gradient(600px 220px at 0 0, color-mix(in srgb, var(--element) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
+    var(--sf-panel);
+}
+
+@media (min-width: 981px) {
+  html body .character-header:not(:has(.build-calculation-panel:not([hidden]))) {
+    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-areas:
+      'icon name'
+      'icon build'
+      'tips tips';
+  }
+}
+
+html body .character-icon { grid-area: icon; padding: 0; overflow: visible; }
+
+html body .character-image {
+  width: 128px;
+  max-height: 128px;
+  border: 1px solid color-mix(in srgb, var(--element) 70%, transparent);
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.04), 0 0 36px color-mix(in srgb, var(--element) 45%, transparent);
+}
+
+html body .character-header > div:not([class]) {
+  grid-area: name;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+html body .character-name-title {
+  color: #fff;
+  font-family: var(--sf-serif);
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html body .character-header-metadata {
+  width: auto;
+  margin-left: auto;
+}
+
+html body .last-updated {
+  width: auto;
+  margin-top: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  border-color: var(--sf-line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: rgba(6, 10, 22, 0.5);
+}
+html body .last-updated strong { color: var(--sf-gold); }
+
+html body .build-switcher {
+  grid-area: build;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0;
+}
+
+html body .build-switcher button {
+  width: auto;
+  min-width: 150px;
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--sf-line-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: rgba(6, 10, 22, 0.5);
+}
+
+html body .build-switcher button::before { content: none; }
+
+html body .build-switcher button:hover,
+html body .build-switcher button:focus-visible {
+  border-color: var(--element);
+  background: color-mix(in srgb, var(--element) 12%, rgba(6, 10, 22, 0.5));
+}
+
+html body .build-switcher button[aria-pressed='true'] {
+  border-color: var(--sf-gold);
+  background: linear-gradient(180deg, rgba(236, 201, 119, 0.2), rgba(236, 201, 119, 0.07));
+  box-shadow: 0 0 22px rgba(236, 201, 119, 0.16);
+}
+
+html body .build-switcher-name { font-size: 0.86rem; }
+
+html body .build-version-badge {
+  border-color: var(--sf-line);
+  background: transparent;
+  color: var(--sf-text-dim);
+}
+html body .build-badge { border-color: var(--sf-gold); background: rgba(236, 201, 119, 0.14); color: var(--sf-gold); }
+
+/* Calculation credits move to the right end of the hero */
+html body .build-calculation-panel { grid-area: calc; width: 270px; }
+html body .build-calculation-card { border-color: var(--sf-line); border-radius: 12px; background: rgba(6, 10, 22, 0.55); }
+html body .build-calculation-card h2 { color: var(--sf-gold); letter-spacing: 0.14em; }
+
+/* Gameplay tips span the bottom of the hero */
+html body .build-tips-section {
+  grid-area: tips;
+  border-top: 1px solid var(--sf-line);
+  border-bottom: 0;
+  padding: 14px 0 0;
+}
+html body .build-tips-section > h2 { text-align: left; margin: 0 0 4px; color: var(--sf-gold); font-family: var(--sf-serif); letter-spacing: 0.16em; }
+html body .build-tips { --w-color-primary-50: var(--sf-line-soft); margin-top: 6px; }
+
+html body .build-note-hint { color: var(--sf-text-dim); }
+
+/* Ranked rows */
+html body .rank-group,
+html body .rank-list > .rank-row,
+html body .conditional-row,
+html body .artifact-stat-row {
+  border: 1px solid var(--sf-line-soft);
+  border-radius: 10px;
+  background: var(--sf-panel-2);
+}
+
+html body .rank-group .rank-row + .rank-row { border-top-color: var(--sf-line-soft); }
+
+html body .rank-number {
+  width: 24px;
+  min-height: 24px;
+  border: 1px solid var(--sf-gold-dim);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sf-gold);
+  font-family: var(--sf-serif);
+  font-size: 0.75rem;
+}
+
+html body .recommendation-block { color: #e8ecf8; }
+html body .artifact-stat-row strong { color: var(--sf-gold-dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; }
+html body .rank-entry-suffix { color: var(--sf-text-dim); }
+html body .free-weapon-note { color: var(--sf-text-dim); }
+
+/* ------------------------- Weapon / artifact browsers -------------------- */
+
+html body .browser-entry,
+html body .artifact-set-entry {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--sf-gold)) 12%, transparent), transparent 46%),
+    var(--sf-panel);
+}
+
+html body .browser-entry-header h2,
+html body .artifact-set-entry-title { color: #fff; font-family: var(--sf-serif); font-weight: 600; letter-spacing: 0.01em; }
+
+html body .browser-entry-rarity,
+html body .artifact-set-entry-rarity { border-radius: 999px; }
+
+html body .image-square-bg {
+  border-radius: 50%;
+  border-color: color-mix(in srgb, var(--img-color) 60%, transparent);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--img-color) 30%, transparent), rgba(6, 10, 22, 0.7) 72%);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--img-color) 24%, transparent);
+}
+
+/* ------------------------------ Popovers / modals ------------------------- */
+
+html body .info-popover-card,
+html body .usage-popover-card {
+  border-color: var(--sf-line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(236, 201, 119, 0.06), transparent 40%), #0c1330;
+}
+
+html body .info-popover-name,
+html body .usage-popover-name { font-family: var(--sf-serif); }
+
+html body .site-modal.site-modal {
+  border: 1px solid var(--sf-line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(236, 201, 119, 0.07), transparent 40%), #0b1230;
+}
+
+html body .speed-dial.speed-dial a,
+html body .speed-dial.speed-dial button {
+  border-color: var(--sf-gold);
+  background: #0d1533;
+  color: var(--sf-gold);
+  box-shadow: 0 0 24px rgba(236, 201, 119, 0.22);
+}
+
+/* -------------------------------- Footer --------------------------------- */
+
+html body .site-footer {
+  border-top: 1px solid var(--sf-line);
+  background: rgba(6, 10, 22, 0.7);
+  color: var(--sf-text-dim);
+}
+
+/* ------------------------------- Responsive ------------------------------ */
+
+@media (max-width: 980px) {
+  html body .character-header {
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas:
+      'icon name'
+      'build build'
+      'calc calc'
+      'tips tips';
+    padding: 18px;
+    column-gap: 16px;
+  }
+  html body .character-image { width: 96px; max-height: 96px; }
+  html body .character-name-title { font-size: 1.8rem; }
+  html body .build-calculation-panel { width: auto; }
+}
+
+@media (max-width: 560px) {
+  html body .build-switcher button { width: 100%; }
+}

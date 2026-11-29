@@ -1,16 +1,16 @@
 import path from 'path';
 import { getCharacterPlanData } from './character-plans';
 import { collectSetItems, normalizeSetId } from './artifact-set-items';
-import { getBuildMainStatSlots, statName, type RankedStat, type RankedSubstat } from './build-stats';
+import { type RankedStat, type RankedSubstat } from './build-stats';
 import {
   getBestBuildUsage,
   getWipNoteItems,
   type BuildUsage,
 } from './build-usage';
-import { loadJSON, readJSONFile, toTitleCase } from './content';
+import { loadJSON, readJSONFile } from './content';
 import { getLocale, t } from './i18n';
-import { TranslationHelper } from './translator';
 import { resolveArtifactAssetImage } from './item-assets';
+import { renderUsagePopoverHtml } from './usage-popover';
 
 export type OwnedSetUsage = {
   characterId: string;
@@ -194,69 +194,6 @@ function getArtifactSetFourPieceUsage(locale: any, lang: string) {
   });
 }
 
-function escapeHtml(value: unknown) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-/**
- * Builds the hover card for one character chip: the main stats for the three
- * artifact slots that vary (Sands, Goblet, Circlet) and the substat priority,
- * taken from the build the chip links to.
- */
-function renderUsagePopoverHtml(locale: any, lang: string, usage: BuildUsage) {
-  const translator = new TranslationHelper(locale, {}, lang);
-  const mainStats = loadJSON(usage.buildPath, 'artifacts-mainstats.json')?.main_stats;
-  const substats = loadJSON(usage.buildPath, 'artifacts-substats.json')?.substats_priority;
-
-  if (!mainStats && !substats) return '';
-
-  const buildNotes = loadJSON(usage.buildPath, 'build-notes.json');
-  const buildName = translator.translateNoteText(
-    buildNotes?.name?.[lang] ?? buildNotes?.name?.en ?? toTitleCase(usage.buildName),
-  );
-
-  const slotRows = getBuildMainStatSlots(locale, translator, usage.buildPath)
-    .filter((slot) => slot.value)
-    .map((slot) => `<div class="usage-popover-row"><span class="usage-popover-slot">${escapeHtml(slot.label)}</span><span class="usage-popover-value">${escapeHtml(slot.value)}</span></div>`)
-    .join('');
-
-  const substatChips = (substats ?? [])
-    .map((entry: any, index: number) => {
-      const items = Array.isArray(entry?.items) ? entry.items : [entry];
-      const names = items
-        .map((item: any) => statName(locale, translator, item))
-        .filter(Boolean);
-
-      return names.length
-        ? `<span class="usage-popover-sub"><strong>${index + 1}</strong>${escapeHtml(
-            names.join(' \u2248 '),
-          )}</span>`
-        : '';
-    })
-    .join('');
-
-  return [
-    `<span class="usage-popover-header"><span class="usage-popover-name">${escapeHtml(
-      usage.characterName,
-    )}</span><span class="usage-popover-build">${escapeHtml(buildName)}</span></span>`,
-    slotRows
-      ? `<span class="usage-popover-section"><span class="usage-popover-title">${escapeHtml(
-          t(locale, 'ui', 'Main Stats', undefined, false),
-        )}</span>${slotRows}</span>`
-      : '',
-    substatChips
-      ? `<span class="usage-popover-section"><span class="usage-popover-title">${escapeHtml(
-          t(locale, 'ui', 'Substats', undefined, false),
-        )}</span><span class="usage-popover-subs">${substatChips}</span></span>`
-      : '',
-  ].join('');
-}
-
 /**
  * Loads and localizes every artifact set for the browser grid.
  *
@@ -315,6 +252,7 @@ export function getArtifactSetBrowserData(lang = 'en') {
   const fourPieceUsageBySet = getArtifactSetFourPieceUsage(locale, lang);
   const characters = getCharacterPlanData(lang);
   const characterDefaults = Object.fromEntries(characters.map(({ id, defaults }) => [id, defaults]));
+  const characterPopovers = Object.fromEntries(characters.map(({ id, popoverHtml }) => [id, popoverHtml]));
   const ownedUsage = new Map<string, OwnedSetUsage[]>();
   for (const character of characters) {
     const slots = character.slots.map(({ key, label, stats }) => ({ key, label, stats }));
@@ -357,6 +295,7 @@ export function getArtifactSetBrowserData(lang = 'en') {
   return {
     artifactSets,
     characterDefaults,
+    characterPopovers,
     ignoredSubstats: ['hp', 'atk', 'def', 'hp%', 'atk%', 'def%', 'em', 'er', 'cr', 'cd']
       .map((id) => ({ id, label: t(locale, 'stat', id, undefined, false) })),
     lang,

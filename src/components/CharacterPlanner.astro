@@ -117,7 +117,13 @@ const cards = characters.map((character) => ({
             >
                 <header class="plan-card-heading">
                     <div>
-                        <h3><a href={character.href}>{character.name}</a></h3>
+                        <h3>
+                            <a
+                                class={`plan-character-link character-rarity-${character.rarity}`}
+                                href={character.href}
+                                data-usage-popover-html={character.popoverHtml || undefined}
+                            >{character.name}</a>
+                        </h3>
                         <p>{[character.weaponLabel, character.buildLabel].filter(Boolean).join(' · ')}</p>
                     </div>
                     <button type="button" class="roster-button" data-plan-reset>{ui('Plan reset')}</button>
@@ -185,4 +191,5 @@ const cards = characters.map((character) => ({
 
 <script>
     import '../scripts/character-planner';
+    import '../scripts/artifact-usage-popover';
 </script>

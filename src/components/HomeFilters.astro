@@ -3,7 +3,7 @@ import { t } from '../utils/i18n';
 import Filters from './Filters.astro';
 
 const { latestVersion = '', locale, recentlyUpdatedCount = 0 } = Astro.props;
-const hasRecentUpdates = recentlyUpdatedCount > 0;
+const hasRecentUpdates = false;
 const recentlyUpdatedLabel = t(
   locale,
   'ui',

@@ -5,6 +5,10 @@
             "version": "7.2",
             "entries": [
                 {
+                    "date": "November 29, 2026",
+                    "changes": "Redesigned the website."
+                },
+                {
                     "date": "November 25, 2026",
                     "changes": "My Characters saves your roster and artifact plans. Artifact Sets now shows which sets to keep and which main stats you picked."
                 },

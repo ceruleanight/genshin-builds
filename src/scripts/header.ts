@@ -1,3 +1,4 @@
+import './custom-select';
 const header = document.querySelector<HTMLElement>('.site-header');
 const navToggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
 const navDropdown = header?.querySelector<HTMLDetailsElement>('.nav-dropdown');

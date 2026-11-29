@@ -54,7 +54,7 @@ html[data-search-shortcut-banner-dismissed='true']
 
 .navbar {
   display: flex;
-  max-width: 1200px;
+  max-width: 1280px;
   min-height: 64px;
   align-items: center;
   gap: 1.5rem;
@@ -482,7 +482,6 @@ a.nav-link:focus-visible,
 
 .site-footer {
   width: 100%;
-  max-width: 1100px;
   flex-shrink: 0;
   margin: 40px auto 0;
   padding: 24px 16px 32px;
@@ -532,4 +531,100 @@ a.nav-link:focus-visible,
     gap: 10px 18px;
     padding-inline: 12px;
   }
+}
+
+/* ---- Custom selects: share the header dropdown look ---- */
+.select-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+button.select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.select-trigger-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select-trigger[aria-expanded='true'] .dropdown-chevron {
+  transform: translateY(1px) rotate(225deg);
+}
+
+.select-trigger .dropdown-chevron {
+  flex: 0 0 auto;
+}
+
+.select-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.dropdown-menu.select-menu {
+  position: fixed;
+  right: auto;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dropdown-menu.select-menu::before {
+  display: none;
+}
+
+.select-menu .dropdown-link {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.select-menu .dropdown-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.select-menu-group {
+  padding: 0.5rem 0.75rem 0.2rem;
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+button.language-select.select-trigger {
+  max-width: 8.5rem;
+  padding-right: 0.65rem;
+}
+
+button.filter-select.select-trigger {
+  background-color: transparent;
+  background-clip: border-box;
+  text-align: left;
+}
+
+.language-select.select-trigger:hover,
+.language-select.select-trigger:focus-visible,
+.language-select.select-trigger[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
 }

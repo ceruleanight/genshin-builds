@@ -8,6 +8,7 @@ import { getLocale, t } from './i18n';
 import { resolveArtifactAssetUrl } from './item-assets';
 import { localizedPath } from './paths';
 import { TranslationHelper } from './translator';
+import { renderUsagePopoverHtml } from './usage-popover';
 import type { Plan } from '../scripts/roster-store';
 
 const setSections = [
@@ -103,6 +104,13 @@ export function getCharacterPlanData(lang: string) {
       weaponLabel: weapon ? t(locale, 'ui', weapon) : '',
       releaseDate: typeof metadata.release_date === 'string' ? metadata.release_date : '',
       versionReleased: normalizeVersion(metadata.version_released),
+      popoverHtml: renderUsagePopoverHtml(locale, lang, {
+        characterName: name,
+        characterRarity: character.rarity,
+        href: href(builds[0].name),
+        buildName: builds[0].name,
+        buildPath: builds[0].path,
+      }),
       sets: sections.flatMap((section) => section.sets),
       sections,
       slots,
