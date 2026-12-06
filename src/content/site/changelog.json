@@ -5,12 +5,27 @@
             "version": "7.2",
             "entries": [
                 {
+                    "date": "December 5, 2026",
+                    "changes": "Updated Zibai for 7.2",
+                    "appliedBy": "Speify, Plo"
+                },
+                {
                     "date": "November 29, 2026",
                     "changes": "Redesigned the website."
                 },
                 {
                     "date": "November 25, 2026",
+                    "changes": "Adjusted Linnea's weapon ranking.",
+                    "appliedBy": "Chiston"
+                },
+                {
+                    "date": "November 25, 2026",
                     "changes": "My Characters saves your roster and artifact plans. Artifact Sets now shows which sets to keep and which main stats you picked."
+                },
+                {
+                    "date": "November 24, 2026",
+                    "changes": "Added Jade Vista and Covenant of Frost and Snow to Linnea's weapon ranking.",
+                    "appliedBy": "Chiston"
                 },
                 {
                     "date": "November 15, 2026",
