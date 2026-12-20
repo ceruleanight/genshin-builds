@@ -2,6 +2,21 @@
     "sourceUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRq-sQxkvdbvaJtQAGG6iVz2q2UN9FCKZ8Mkyis87QHFptcOU3ViLh0_PJyMxFSgwJZrd10kbYpQFl1/pub?gid=172546500&single=true&output=csv",
     "groups": [
         {
+            "version": "7.3",
+            "entries": [
+                {
+                    "date": "December 19, 2026",
+                    "changes": "Updated Sandrone/Yoimiya with Torrents of Spring/Silverdawn",
+                    "appliedBy": "Plo"
+                },
+                {
+                    "date": "December 18, 2026",
+                    "changes": "Small Albedo section update.",
+                    "appliedBy": "Quincy"
+                }
+            ]
+        },
+        {
             "version": "7.2",
             "entries": [
                 {
